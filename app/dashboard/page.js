@@ -1,4 +1,15 @@
-export default function DashboardPage() {
+import { getServerSession } from "next-auth";
+import { redirect } from "next/navigation";
+import { authOptions } from "@/lib/auth"; // ⚠️ adjust path if needed
+
+export default async function DashboardPage() {
+  const session = await getServerSession(authOptions);
+
+  // If user is not logged in, redirect to login
+  if (!session) {
+    redirect("/login");
+  }
+
   return (
     <div>
       <h1 className="text-2xl font-semibold text-[#1E2A5A] mb-6">
