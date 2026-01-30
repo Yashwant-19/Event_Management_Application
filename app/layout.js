@@ -1,19 +1,17 @@
 import "./globals.css";
 import Providers from "./providers";
-import Sidebar from "app/components/sidebar.js";
 
+export const metadata = {
+  title: "EventManager",
+  description: "Club Event Management System",
+};
 
 export default function RootLayout({ children }) {
   return (
     <html lang="en">
-      <body>
+      <body className="bg-[#EEF3FF] text-slate-900">
         <Providers>
-          <div className="flex">
-            <Sidebar />
-            <main className="ml-64 p-6 w-full">
-              {children}
-            </main>
-          </div>
+          {children}
         </Providers>
       </body>
     </html>

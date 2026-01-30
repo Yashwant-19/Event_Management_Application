@@ -57,6 +57,13 @@ if (!mounted) return null;
     }
 
     alert("Event request submitted successfully!");
+     setEventName("");
+  setEventVenue("");
+  setEventDate("");
+  setBudget("");
+  setDescription("");
+  setRequirements("");
+  setErrors({});
   } catch (error) {
     console.error(error);
     alert("Something went wrong. Please try again.");
@@ -94,7 +101,8 @@ if (!mounted) return null;
               placeholder="Event Name"
               value={eventName}
               onChange={(e) => setEventName(e.target.value)}
-              className="w-full rounded-lg border px-4 py-3"
+              className="w-full border border-gray-300 rounded-md p-3 mb-4 
+             text-gray-900 placeholder-gray-400"
             />
             {errors.eventName && (
               <p className="text-red-500 text-sm mt-1">{errors.eventName}</p>
@@ -107,7 +115,8 @@ if (!mounted) return null;
               placeholder="Event Venue"
               value={eventVenue}
               onChange={(e) => setEventVenue(e.target.value)}
-              className="w-full rounded-lg border px-4 py-3"
+              className="w-full border border-gray-300 rounded-md p-3 mb-4 
+             text-gray-900 placeholder-gray-400"
             />
             {errors.eventVenue && (
               <p className="text-red-500 text-sm mt-1">{errors.eventVenue}</p>
@@ -125,7 +134,7 @@ if (!mounted) return null;
               type="date"
               value={eventDate}
               onChange={(e) => setEventDate(e.target.value)}
-              className="w-full rounded-lg border px-4 py-3"
+              className="w-full rounded-lg border px-4 py-3 text-gray-900 placeholder-gray-400"
             />
             {errors.eventDate && (
               <p className="text-red-500 text-sm mt-1">{errors.eventDate}</p>
@@ -142,7 +151,7 @@ if (!mounted) return null;
               placeholder="₹ Expected Budget"
               value={budget}
               onChange={(e) => setBudget(e.target.value)}
-              className="w-full rounded-lg border px-4 py-3"
+              className="w-full rounded-lg border px-4 py-3 text-gray-900 placeholder-gray-400"
             />
             {errors.budget && (
               <p className="text-red-500 text-sm mt-1">{errors.budget}</p>
@@ -157,7 +166,8 @@ if (!mounted) return null;
               placeholder="Short Description"
               value={description}
               onChange={(e) => setDescription(e.target.value)}
-              className="w-full rounded-lg border px-4 py-3"
+              className="w-full border rounded-md p-3 mb-4
+             text-gray-900 placeholder-gray-400"
             />
             {errors.description && (
               <p className="text-red-500 text-sm mt-1">{errors.description}</p>
@@ -169,7 +179,8 @@ if (!mounted) return null;
             value={requirements}
             onChange={(e) => setRequirements(e.target.value)}
             rows={3}
-            className="w-full rounded-lg border px-4 py-3"
+            className="w-full border rounded-md p-3 mb-4
+             text-gray-900 placeholder-gray-400"
           />
         </div>
 
@@ -198,7 +209,7 @@ if (!mounted) return null;
 
         {/* BUTTONS */}
         <div className="flex justify-end gap-4 mt-10">
-          <button type="button" className="px-6 py-2 border rounded-lg">
+          <button type="button" className="px-6 py-2 border rounded-lg text-gray-700 placeholder-gray-400">
             Cancel
           </button>
           <button

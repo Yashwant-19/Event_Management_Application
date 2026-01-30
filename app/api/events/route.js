@@ -8,22 +8,41 @@ export async function POST(req) {
     await dbConnect();
     const body = await req.json();
 
-    // Create the record in MongoDB
     const newEvent = await Event.create(body);
 
-    return NextResponse.json({ success: true, data: newEvent }, { status: 201 });
+    return NextResponse.json(
+      { success: true, data: newEvent },
+      { status: 201 }
+    );
   } catch (error) {
-    return NextResponse.json({ success: false, error: error.message }, { status: 400 });
+    return NextResponse.json(
+      { success: false, error: error.message },
+      { status: 400 }
+    );
   }
 }
 
-// GET: Fetch all events (for your own testing)
-export async function GET() {
+// GET: Fetch events (optionally filtered by status)
+export async function GET(req) {
   try {
     await dbConnect();
-    const events = await Event.find({}).sort({ submittedAt: -1 });
-    return NextResponse.json({ success: true, data: events }, { status: 200 });
+
+    const { searchParams } = new URL(req.url);
+    const status = searchParams.get("status");
+
+    const filter = status ? { status } : {};
+
+    const events = await Event.find(filter).sort({ submittedAt: -1 });
+
+    return NextResponse.json(
+      { success: true, data: events },
+      { status: 200 }
+    );
   } catch (error) {
-    return NextResponse.json({ success: false, error: error.message }, { status: 500 });
+    return NextResponse.json(
+      { success: false, error: error.message },
+      { status: 500 }
+    );
   }
 }
+

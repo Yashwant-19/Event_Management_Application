@@ -18,22 +18,22 @@ export default async function DashboardPage() {
 
       <div className="grid grid-cols-4 gap-6">
         <div className="bg-white p-4 rounded shadow">
-          <p className="text-sm text-gray-500">Total Events</p>
+          <p className="text-sm text-gray-900">Total Events</p>
           <p className="text-2xl font-bold">12</p>
         </div>
 
         <div className="bg-white p-4 rounded shadow">
-          <p className="text-sm text-gray-500">Completed</p>
+          <p className="text-sm text-gray-900">Completed</p>
           <p className="text-2xl font-bold">8</p>
         </div>
 
         <div className="bg-white p-4 rounded shadow">
-          <p className="text-sm text-gray-500">Ongoing</p>
+          <p className="text-sm text-gray-900">Ongoing</p>
           <p className="text-2xl font-bold">2</p>
         </div>
 
         <div className="bg-white p-4 rounded shadow">
-          <p className="text-sm text-gray-500">Upcoming</p>
+          <p className="text-sm text-gray-900">Upcoming</p>
           <p className="text-2xl font-bold">2</p>
         </div>
       </div>
